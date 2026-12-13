@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Number Guessing Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="card">
+    <h1>Number Guessing Game</h1>
+    <p style="text-align:center;color:#94a3b8;margin-bottom:14px;">Guess a number between 1 and 100</p>
+    <input type="number" id="guessInput" min="1" max="100" placeholder="Enter your guess..." />
+    <button onclick="checkGuess()">Submit Guess</button>
+    <button onclick="resetGame()" style="margin-top:8px;background:#334155;">New Game</button>
+    <div id="feedback" class="result-box">Start guessing!</div>
+  </div>
+  <script>
+    let target = Math.floor(Math.random() * 100) + 1;
+    let attempts = 0;
+    function checkGuess() {
+      const val = Number(document.getElementById("guessInput").value);
+      const fb = document.getElementById("feedback");
+      if (!val || val < 1 || val > 100) {
+        fb.textContent = "Please enter a valid number (1-100).";
+        return;
+      }
+      attempts++;
+      if (val === target) {
+        fb.innerHTML = `<span style="color:#10b981;font-weight:bold;">Correct! You guessed ${target} in ${attempts} attempts!</span>`;
+      } else if (val < target) {
+        fb.textContent = `Too low! Attempts: ${attempts}`;
+      } else {
+        fb.textContent = `Too high! Attempts: ${attempts}`;
+      }
+    }
+    function resetGame() {
+      target = Math.floor(Math.random() * 100) + 1;
+      attempts = 0;
+      document.getElementById("guessInput").value = "";
+      document.getElementById("feedback").textContent = "New number generated! Start guessing.";
+    }
+  </script>
+</body>
+</html>
